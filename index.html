@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>二十四节气 · 打砖块</title>
+  <style>
+    /* 页面基础样式，保证画布居中且没有滚动条 */
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111; /* 页面底色设为黑色，视频加载前不会闪白 */
+      overflow: hidden;
+      touch-action: none; /* 防止手机端上下滑动页面 */
+    }
+
+    /* 游戏画布样式 */
+    canvas {
+      background: #111;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      border-radius: 8px;
+      max-width: 100%;
+      max-height: 100%;
+      /* 如果是手机，让画布按比例缩放并居中 */
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 游戏主画布 (宽 540，高 720) -->
+  <canvas id="game" width="540" height="720"></canvas>
+  
+  <!-- ★★★ 新增：隐藏的背景视频 ★★★ -->
+  <!-- 
+    注意：
+    1. 视频路径必须是 video/bg.mp4
+    2. 必须带 muted (静音) 和 playsinline (手机端不强制全屏播放)
+    3. display:none 让它在网页里隐藏，只在 Canvas 里被绘制出来
+  -->
+  <video id="bgVideo" src="video/bg.mp4" autoplay loop muted playsinline style="display:none;"></video>
+
+  <!-- 引入游戏逻辑脚本 -->
+  <script src="game.js"></script>
+</body>
+</html>
